@@ -71,6 +71,9 @@
   .item__tag{display:inline-block;margin-top:6px;padding:4px 8px;border-radius:999px;background:var(--verde);color:var(--creme);font:700 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
   .item__preco{flex:none;align-self:center;padding-right:6px;font:900 19px/1 var(--serif);color:var(--brasa);white-space:nowrap}
   .item--simples{min-height:0;padding:14px 16px}
+  .item__foto--marca{display:grid;place-items:center;background:var(--verde);color:var(--ouro)}
+  .item__foto--marca img{width:78%;height:78%;object-fit:contain}
+  .item__foto--marca svg{width:44%;height:44%}
 
   /* Entrega */
   .entrega{margin-top:36px;background:var(--verde);color:var(--creme);border-radius:20px;padding:24px 20px;text-align:center}
@@ -168,7 +171,7 @@ const CARDAPIO = [
     { nome: "Batata frita", preco: 4.00, foto: "batata-frita.jpg" },
     { nome: "Salada", preco: 6.50, foto: "salada.jpg" },
     { nome: "Feijão preto", preco: 3.50, foto: "" },
-    { nome: "Arroz", preco: 2.80, foto: "" },
+    { nome: "Arroz", preco: 2.80, foto: "arroz.jpg" },
     { nome: "Molho da casa", desc: "O especial para o frango.", preco: 3.90, foto: "molho.jpg" },
     { nome: "Dip de mousse de alho", preco: 2.00, foto: "" }
   ]},
@@ -184,7 +187,7 @@ const CARDAPIO = [
     { nome: "Água (50 cl)", preco: 1.00 }
   ]},
   { id: "sobremesas", titulo: "Sobremesas", itens: [
-    { nome: "Vol-au-vent com Nutella e chantilly", desc: "Massa folhada estaladiça recheada com Nutella e chantilly.", preco: 7.00, foto: "" }
+    { nome: "Vol-au-vent com Nutella e chantilly", desc: "Massa folhada estaladiça recheada com Nutella e chantilly.", preco: 7.00, foto: "vol-au-vent.jpg" }
   ]}
 ];
 /* ====================== fim da edição ====================== */
@@ -199,14 +202,24 @@ document.getElementById("btn-whatsapp").href = "https://wa.me/" + RESTAURANTE.wh
 document.getElementById("btn-mapa").href = RESTAURANTE.mapa;
 document.getElementById("btn-insta").href = RESTAURANTE.instagram;
 
+// Ícones para itens sem fotografia (bebidas): cerveja, água ou refrigerante.
+function icone(nome){
+  const t = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+  if (/bock|heineken|cerveja/i.test(nome)) return `<svg ${t}><path d="M6 8h9v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M15 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/><path d="M6 8a3 3 0 0 1 3-4 3 3 0 0 1 5 1 2.5 2.5 0 0 1 1 3"/></svg>`;
+  if (/água|agua/i.test(nome)) return `<svg ${t}><path d="M10 2h4v3l2 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-3z"/><path d="M8 12h8"/></svg>`;
+  return `<svg ${t}><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M7 7h10M7 17h10"/></svg>`;
+}
 const nav = document.getElementById("nav");
 const main = document.getElementById("cardapio");
 CARDAPIO.forEach((cat, i) => {
   nav.insertAdjacentHTML("beforeend", `<a href="#${cat.id}"${i === 0 ? ' class="ativo"' : ""}>${esc(cat.titulo.split(" e ")[0])}</a>`);
   const itens = cat.itens.map(it => {
     const temFoto = it.foto;
-    return `<article class="item${temFoto || it.desc ? "" : " item--simples"}">
-      ${temFoto ? `<img class="item__foto" src="img/${esc(it.foto)}" alt="${esc(it.nome)}" loading="lazy" width="96" height="96">` : ""}
+    const quadro = temFoto
+      ? `<img class="item__foto" src="img/${esc(it.foto)}" alt="${esc(it.nome)}" loading="lazy" width="96" height="96">`
+      : `<div class="item__foto item__foto--marca" aria-hidden="true">${cat.id === "bebidas" ? icone(it.nome) : '<img src="img/logo.png" alt="">'}</div>`;
+    return `<article class="item">
+      ${quadro}
       <div class="item__txt">
         <h3 class="item__nome">${esc(it.nome)}</h3>
         ${it.desc ? `<p class="item__desc">${esc(it.desc)}</p>` : ""}
