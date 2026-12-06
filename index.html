@@ -71,6 +71,7 @@
   .item__tag{display:inline-block;margin-top:6px;padding:4px 8px;border-radius:999px;background:var(--verde);color:var(--creme);font:700 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
   .item__preco{flex:none;align-self:center;padding-right:6px;font:900 19px/1 var(--serif);color:var(--brasa);white-space:nowrap}
   .item--simples{min-height:0;padding:14px 16px}
+  .creditos{display:inline-block;margin-top:6px;font-size:10.5px;opacity:.75}
   .item__foto--marca{display:grid;place-items:center;background:var(--verde);color:var(--ouro)}
   .item__foto--marca img{width:78%;height:78%;object-fit:contain}
   .item__foto--marca svg{width:44%;height:44%}
@@ -122,7 +123,7 @@
 
 <footer>
   <div id="rodape"></div>
-  <p class="legal">Preços em euros, com IVA incluído. Peça informação sobre alergénios ao nosso staff.</p>
+  <p class="legal">Preços em euros, com IVA incluído. Peça informação sobre alergénios ao nosso staff.<br><span class="creditos">Algumas imagens são ilustrativas. Fotos de Pexels e Wikimedia Commons (Marcelo Träsel, Achim Hepp e DigitalCompas; licenças CC BY-SA 2.0 e CC BY 4.0).</span></p>
 </footer>
 
 <script>
@@ -162,29 +163,29 @@ const CARDAPIO = [
     { nome: "Frango à parmegiana", desc: "Filete de frango panado, molho de tomate e queijo gratinado. Com arroz e batata frita.", preco: 15.50, foto: "parmegiana.jpg" },
     { nome: "Strogonoff de frango", desc: "Frango em tiras ao molho, com arroz e batata frita.", preco: 15.60, foto: "strogonoff.jpg" },
     { nome: "Vaca atolada", desc: "Prato tradicional brasileiro.", preco: 13.00, foto: "vaca-atolada.jpg" },
-    { nome: "Bacalhau Oliveira", preco: 19.50, foto: "" },
+    { nome: "Bacalhau Oliveira", preco: 19.50, foto: "bacalhau.jpg" },
     { nome: "Sandes da casa", desc: "Baguete assada na brasa com mousse de alho caseira, sobrecoxa, mozzarella e parmesão. Com batata frita.", preco: 16.00, foto: "sandes.jpg" }
   ]},
   { id: "porcoes", titulo: "Porções e acompanhamentos", itens: [
-    { nome: "Torresmo da casa", preco: 16.25, foto: "" },
+    { nome: "Torresmo da casa", preco: 16.25, foto: "torresmo.jpg" },
     { nome: "Criolo (linguiça)", desc: "Unidade.", preco: 3.80, foto: "criolo.jpg" },
     { nome: "Batata frita", preco: 4.00, foto: "batata-frita.jpg" },
     { nome: "Salada", preco: 6.50, foto: "salada.jpg" },
-    { nome: "Feijão preto", preco: 3.50, foto: "" },
+    { nome: "Feijão preto", preco: 3.50, foto: "feijao-preto.jpg" },
     { nome: "Arroz", preco: 2.80, foto: "arroz.jpg" },
     { nome: "Molho da casa", desc: "O especial para o frango.", preco: 3.90, foto: "molho.jpg" },
-    { nome: "Dip de mousse de alho", preco: 2.00, foto: "" }
+    { nome: "Dip de mousse de alho", preco: 2.00, foto: "dip-alho.jpg" }
   ]},
   { id: "bebidas", titulo: "Bebidas", itens: [
-    { nome: "Super Bock (garrafa)", preco: 2.00 },
-    { nome: "Heineken", preco: 2.50 },
-    { nome: "Coca-Cola (33 cl)", preco: 1.90 },
-    { nome: "Coca-Cola Zero (33 cl)", preco: 1.90 },
-    { nome: "Coca-Cola (1 L)", preco: 3.90 },
-    { nome: "Coca-Cola Zero (1 L)", preco: 3.90 },
-    { nome: "Pedras Limão", preco: 1.90 },
-    { nome: "Pedras Açaí", preco: 1.90 },
-    { nome: "Água (50 cl)", preco: 1.00 }
+    { nome: "Super Bock (garrafa)", preco: 2.00, foto: "super-bock.jpg" },
+    { nome: "Heineken", preco: 2.50, foto: "heineken.jpg" },
+    { nome: "Coca-Cola (33 cl)", preco: 1.90, foto: "coca-cola.jpg" },
+    { nome: "Coca-Cola Zero (33 cl)", preco: 1.90, foto: "coca-cola-zero.jpg" },
+    { nome: "Coca-Cola (1 L)", preco: 3.90, foto: "coca-cola-1l.jpg" },
+    { nome: "Coca-Cola Zero (1 L)", preco: 3.90, foto: "coca-cola-zero-1l.jpg" },
+    { nome: "Pedras Limão", preco: 1.90, foto: "pedras-limao.jpg" },
+    { nome: "Pedras Açaí", preco: 1.90, foto: "pedras-acai.jpg" },
+    { nome: "Água (50 cl)", preco: 1.00, foto: "agua.jpg" }
   ]},
   { id: "sobremesas", titulo: "Sobremesas", itens: [
     { nome: "Vol-au-vent com Nutella e chantilly", desc: "Massa folhada estaladiça recheada com Nutella e chantilly.", preco: 7.00, foto: "vol-au-vent.jpg" }
