@@ -1,0 +1,57 @@
+:root{--verde:#2F4231;--verde-2:#3A503D;--creme:#F3EADB;--creme-2:#E9DCC5;--brasa:#B9471F;--ouro:#D6A23F;--carvao:#17201A;--texto:#2B2A26;--suave:#6B6558;
+      --serif:"Source Serif 4",Georgia,serif;--sans:"Montserrat",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--texto);font:500 16px/1.6 var(--sans)}
+a{color:inherit}
+header{background:var(--verde);color:var(--creme);text-align:center;padding:36px 20px 40px}
+header .logo{width:104px;height:104px;border-radius:50%;display:block;margin:0 auto 16px}
+.voltar{display:inline-block;margin-bottom:18px;color:var(--creme-2);font-size:14px;text-decoration:none}
+.voltar:hover{text-decoration:underline}
+.kicker{font:600 12px/1.3 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--ouro)}
+h1{font:900 clamp(32px,7vw,52px)/1.05 var(--serif);margin:12px 0 10px;letter-spacing:-.01em}
+header p{margin:0 auto;max-width:560px;color:var(--creme-2)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--brasa);color:#fff;text-decoration:none;font:700 14px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:18px 26px;margin-top:22px}
+.btn:hover{background:#A33D19}
+.btn small{font-weight:500;letter-spacing:0;text-transform:none;opacity:.85}
+main{max-width:1000px;margin:0 auto;padding:10px 20px 60px}
+section{padding:40px 0 14px;border-bottom:1px solid rgba(47,66,49,.15)}
+section:last-child{border-bottom:0}
+h2{font:900 30px/1.1 var(--serif);color:var(--verde);margin:8px 0 8px}
+.intro{color:var(--suave);margin:0 0 20px;max-width:660px}
+.grelha{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grelha.duas{grid-template-columns:repeat(2,1fr)}
+figure{margin:0}
+figure img{width:100%;display:block;box-shadow:0 6px 18px rgba(23,32,26,.18)}
+figure.xadrez img{background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/20px 20px}
+figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--suave)}
+figcaption a{font-weight:700;color:var(--brasa);text-decoration:none;white-space:nowrap}
+.legenda{background:#fff;border-left:4px solid var(--ouro);padding:16px 18px;margin:18px 0 12px;white-space:pre-line;font-size:15px}
+.copiar{border:0;background:var(--verde);color:var(--creme);font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:11px 15px;cursor:pointer;margin-bottom:22px}
+ol,ul{padding-left:20px;max-width:700px}
+li{margin:7px 0}
+.passos{counter-reset:p;list-style:none;padding:0}
+.passos li{counter-increment:p;position:relative;padding-left:46px;margin:14px 0}
+.passos li::before{content:counter(p);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--verde);color:var(--creme);font:700 15px/32px var(--sans);text-align:center}
+.lista-botoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.lista-botoes a{border:1px solid var(--verde);padding:11px 15px;text-decoration:none;font-size:14px;font-weight:600;color:var(--verde);background:#fff}
+.nota{background:var(--creme-2);padding:16px 18px;max-width:700px;font-size:15px}
+footer{text-align:center;color:var(--suave);font-size:13px;padding:30px 20px 50px}
+
+/* Página de entrada: 3 botões em imagem */
+.portas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.porta{display:block;text-decoration:none;background:#fff;box-shadow:0 8px 22px rgba(23,32,26,.16);transition:transform .15s,box-shadow .15s}
+.porta:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(23,32,26,.22)}
+.porta .foto{aspect-ratio:4/5;background:var(--verde) center/cover no-repeat;position:relative}
+.porta .num{position:absolute;top:14px;left:14px;width:40px;height:40px;border-radius:50%;background:var(--brasa);color:#fff;font:700 17px/40px var(--sans);text-align:center}
+.porta .txt{padding:18px 18px 20px}
+.porta h2{font-size:26px;margin:4px 0 6px}
+.porta p{margin:0 0 12px;color:var(--suave);font-size:14px}
+.porta .abrir{font:700 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--brasa)}
+@media (max-width:700px){
+  .portas{grid-template-columns:1fr}
+  .porta{display:grid;grid-template-columns:120px 1fr}
+  .porta .foto{aspect-ratio:auto;min-height:150px}
+  .grelha,.grelha.duas{grid-template-columns:1fr 1fr}
+  .grelha.duas.com-texto{grid-template-columns:1fr;gap:20px}
+  .grelha.duas.com-texto figure{max-width:320px}
+}
